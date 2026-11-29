@@ -1,7 +1,52 @@
 """Workstream-specific starter projects for the Jobley community board."""
 
+from pathlib import Path
+from runpy import run_path
+
 # group, role, Glimmer route, scope, description, first task, curriculum, illustration
 ROLES = [
+    (
+        "Motors, robotics and space", "Vehicle autonomy safety researcher",
+        "atom-motors",
+        "Civilian simulation and offline replay only. Use synthetic or authorized, de-identified recordings. No vehicle control, hardware modification, or road testing. Simulation does not establish road readiness.",
+        "Help evaluate a future electric vehicle autonomy concept using simulated camera, radar and distance-sensor data. Document how perception fails and what evidence a qualified reviewer would need. This is simulation-only work, not a deployment or safety claim.",
+        "Use a fictional intersection on paper or in a local simulator. Compare a normal synthetic camera clip with a missing or obscured view, plus mock radar and distance-sensor readings. Write down which observations are uncertain and where the evaluation cannot reach a conclusion.",
+        (
+            "Read the published test-scenario framework to understand how to define scope, expected observations, repeatable inputs and safety evidence. Keep the work offline.",
+            "Replay synthetic recordings with no connection to a vehicle. Record false detections, missed observations, and conditions where sensors disagree. Keep any recordings anonymous and authorized.",
+            "Share a scenario matrix, a failure log, and examples of missing evidence for an independent reviewer. Label all outcomes as simulation results only.",
+            "https://www.nhtsa.gov/automated-vehicles-safety/published-reports-and-documents",
+        ),
+        "autonomy-perception",
+    ),
+    (
+        "Nanotechnology", "Nanotechnology evidence researcher",
+        "atom-nanotechnology",
+        "Civilian public-source research and education only. Use published results or fictional data. No material fabrication, handling, product testing or field deployment.",
+        "Help explain how public studies measure nanoscale features in civilian materials. Separate what a study measured from what its authors infer about optical properties or material performance.",
+        "Choose a public paper or agency report on nanoscale features in optical materials. Log the quantity, units, measurement method, uncertainty and the claim it actually supports.",
+        (
+            "Use the national nanotechnology primer to learn how size and structure can affect materials. Distinguish a feature’s dimension from a claim about material performance.",
+            "On paper or in a spreadsheet, use a fictional dataset to compare measurements with different units and uncertainties. Mark results that are too close to tell apart.",
+            "Share an annotated evidence table with links and a brief explanation of what each measurement can and cannot support.",
+            "https://www.nano.gov/about-nanotechnology/",
+        ),
+        "nanoscale-grid",
+    ),
+    (
+        "Quantum computing", "Quantum computing simulator researcher",
+        "atom-quantum-computing",
+        "Civilian education and local simulation only. No hardware access, cloud account, cryptographic attacks or claims of practical speedup.",
+        "Build and document tiny quantum-circuit exercises that beginners can reproduce locally, with a clear explanation of their expected outcomes and limits.",
+        "Sketch a one-qubit circuit that starts at zero, applies an X gate and measures. Predict the result before comparing it with a local simulator or pencil-and-paper model.",
+        (
+            "Learn the basic distinctions among a qubit state, a gate, a measurement and a classical output. Start with a software model rather than hardware.",
+            "Compare the X-gate circuit with a Hadamard-gate circuit starting at zero. Predict the outcomes, then compare ideal probabilities with a small sample of simulated measurements.",
+            "Share annotated circuits, expected results, your simulator settings or hand calculations, and a note on why this exercise says nothing about real-world speedup.",
+            "https://quantum.cloud.ibm.com/learning/courses/basics-of-quantum-information/quantum-circuits/introduction",
+        ),
+        "quantum-circuit",
+    ),
     (
         "14-inch laptop", "14-inch laptop repairability researcher",
         "atom-build-14-inch-laptop",
@@ -115,3 +160,7 @@ ROLES = [
         "animal",
     ),
 ]
+
+ROLES.extend(run_path(str(Path(__file__).with_name("vehicle-research-roles.py")))["ROLES"])
+ROLES.extend(run_path(str(Path(__file__).with_name("transport-and-home-hvac-roles.py")))["ROLES"])
+ROLES.extend(run_path(str(Path(__file__).with_name("integrated-open-homes-roles.py")))["ROLES"])

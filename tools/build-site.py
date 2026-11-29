@@ -10,9 +10,15 @@ NEW_RESEARCH = {'Baby products': ('atom-baby-products', 'Research and education 
 PROJECT_WORK = runpy.run_path(os.path.join(ROOT, "tools", "glimmer-project-roles.py"))["ROLES"]
 PROJECT_ROLE_TRACKS = {title: (group, route, scope, curriculum, motif)
                        for group, title, route, scope, _, _, curriculum, motif in PROJECT_WORK}
-PROJECT_GROUPS = {group: (route, scope) for group, _, route, scope, *_ in PROJECT_WORK}
-VOLUNTEER_GROUPS += [(group, [(title, description, first_task)])
-                     for group, title, _, _, description, first_task, _, _ in PROJECT_WORK]
+# Extend an existing workstream without replacing its group-wide routes or scope.
+PROJECT_GROUPS = {}
+for group, title, route, scope, description, first_task, *_ in PROJECT_WORK:
+    existing = next((roles for name, roles in VOLUNTEER_GROUPS if name == group), None)
+    if existing is None:
+        existing = []
+        PROJECT_GROUPS[group] = (route, scope)
+        VOLUNTEER_GROUPS.append((group, existing))
+    existing.append((title, description, first_task))
 VOLUNTEER_COUNT = sum(len(roles) for _, roles in VOLUNTEER_GROUPS)
 SOLAR_ROOF = "https://projectatom.ai/#solar-roof-tiles"
 OPEN_DESIGN_ROLES = {
@@ -469,6 +475,7 @@ def volunteer_page():
     toc ='<li><a href="#app-support">App support and development</a></li><li><a href="#skilled-trades-training">Electrical, plumbing and HVAC training</a></li>' + "".join(f'<li><a href="#{sl(group)}">{escape(group)}</a></li>' for group, _ in groups)
     sections = []
     def trade_category(group, title):
+        if title in PROJECT_ROLE_TRACKS: return PROJECT_ROLE_TRACKS[title][1]
         if group in PROJECT_GROUPS: return PROJECT_GROUPS[group][0]
         if group in NEW_RESEARCH: return NEW_RESEARCH[group][0]
         t = title.lower()
